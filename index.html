@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Business of Data Centers | Podcast</title>
+<meta name="description" content="The Business of Data Centers. Candid conversations about the backbone of artificial intelligence.">
+<!-- PREVIEW BUILD: keep out of search until Colin approves go-live -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Business of Data Centers">
+<meta property="og:description" content="Candid conversations about the backbone of artificial intelligence.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Tokens pulled verbatim from obsidianice.co (Nov 27 2026) */
+:root{
+  --bg:#111111;--bg-deep:#0A0A0A;--bg-lift:#191919;
+  --fg:#FFFFFF;--fg-2:#9A9A9A;--fg-3:#6E6E6E;
+  --accent:#D1934C;--accent-hair:rgba(209,147,76,.4);
+  --hair:rgba(255,255,255,.14);--hair-2:rgba(255,255,255,.07);
+  --f:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1480px;--nav-h:60px;
+  --gut-l:max(clamp(20px,3.4vw,46px),env(safe-area-inset-left,0px));
+  --gut-r:max(clamp(20px,3.4vw,46px),env(safe-area-inset-right,0px));
+}
+**,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:500;letter-spacing:-.022em;line-height:1.06}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.lab{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-3)}
+.lab-a{color:var(--accent)}
+.mark{color:#fff;display:block}
+
+/* preview strip */
+.preview{background:var(--bg-deep);border-bottom:1px solid var(--accent-hair);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2);text-align:center;padding:8px var(--gut-r) 8px var(--gut-l)}
+.preview b{color:var(--accent);font-weight:500}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(17,17,17,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair-2)}
+nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .mark{width:46px}
+.brand-name{font-size:17px;font-weight:400;letter-spacing:-.012em;color:#fff;white-space:nowrap}
+.nav-right{display:flex;gap:28px;align-items:center}
+.nav-right a{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none;opacity:.72;transition:opacity .25s}
+.nav-right a:hover{opacity:1}
+.nav-right a.nav-cta{opacity:1;color:var(--accent)}
+@media (max-width:720px){.brand-name{display:none}.nav-right{gap:18px}.nav-right .hide-sm{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:16px 22px;border-radius:1px;cursor:pointer;transition:opacity .25s,border-color .25s,color .25s;border:0}
+.btn-solid{background:#fff;color:#111}
+.btn-solid:hover{opacity:.86}
+.btn-ghost{background:transparent;color:#fff;border:1px solid var(--hair)}
+.btn-ghost:hover{border-color:var(--accent-hair);color:var(--accent)}
+
+/* hero */
+.hero{padding:clamp(56px,9vw,130px) 0 clamp(40px,5vw,72px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.hero h1{font-size:clamp(44px,8.4vw,128px);font-weight:400;line-height:.92;letter-spacing:-.034em;max-width:11ch;margin-top:22px}
+.hero-tag{margin-top:28px;font-size:clamp(17px,1.6vw,21px);font-weight:300;color:#C9C9C9;max-width:34ch}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-mark{width:clamp(150px,17vw,250px);margin-bottom:10px;opacity:0;animation:markIn 1.6s var(--ease) .15s forwards}
+@keyframes markIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-mark{order:-1;width:140px}}
+@media (prefers-reduced-motion:reduce){.hero-mark{animation:none;opacity:1}html{scroll-behavior:auto}}
+
+/* film frame */
+.frame{position:relative;border:1px solid var(--hair-2);background:var(--bg-deep)}
+.frame img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.frame figcaption{display:flex;justify-content:space-between;gap:16px;padding:12px 2px 0;border-top:0}
+.film{padding-bottom:clamp(56px,7vw,110px)}
+
+/* newsletter */
+.news{background:var(--bg-lift);border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2);padding:clamp(56px,7vw,104px) 0}
+.news-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.news h2{font-size:clamp(32px,4.6vw,64px);max-width:12ch;margin-top:18px}
+.news-name{margin-top:26px;font-size:clamp(20px,2vw,26px);font-weight:400;letter-spacing:-.012em}
+.news-name .ph{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-hair);padding:3px 7px;margin-left:10px;vertical-align:middle}
+.lede{margin-top:14px;max-width:46ch;font-size:15.5px;line-height:1.7;color:var(--fg-2);font-weight:300}
+.lede strong{color:var(--fg);font-weight:400}
+.points{list-style:none;margin:28px 0 0;padding:0;max-width:46ch}
+.points li{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair-2);font-size:14px;line-height:1.5;color:#D4D4D4;font-weight:300}
+.points li span{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--accent);padding-top:2px}
+.form{display:flex;flex-direction:column;border:1px solid var(--hair);padding:clamp(22px,3vw,36px);background:var(--bg)}
+.field{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--hair);padding:12px 0 10px}
+.field label{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+.field:focus-within label{color:var(--accent)}
+.field input{font-family:var(--f);font-size:17px;color:var(--fg);font-weight:300;background:transparent;border:0;padding:3px 0;width:100%;outline:none}
+.field input::placeholder{color:var(--fg-3)}
+.form .btn-solid{margin-top:24px;align-self:flex-start}
+.form-note{font-size:12.5px;line-height:1.55;color:var(--fg-3);margin-top:14px;font-weight:300}
+.form-ack{border-left:1px solid var(--accent-hair);padding-left:15px;margin-top:18px;font-size:14px;line-height:1.6;color:#C9C9C9;font-weight:300}
+@media (max-width:900px){.news-grid{grid-template-columns:1fr}}
+
+/* show topics */
+.show{padding:clamp(72px,9vw,140px) 0 clamp(40px,5vw,80px)}
+.show h2{font-size:clamp(30px,5vw,68px);max-width:17ch;margin-top:18px}
+.show .lede{max-width:58ch;margin-top:22px}
+.rows{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--hair)}
+.row{display:flex;gap:clamp(18px,4vw,60px);align-items:baseline;padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--hair-2);flex-wrap:wrap}
+.row-k{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:var(--accent);flex:0 0 auto;width:3ch}
+.row h3{font-size:clamp(21px,2.5vw,32px);flex:1 1 14ch;min-width:0}
+.row p{font-size:15px;line-height:1.68;color:var(--fg-2);max-width:56ch;font-weight:300;flex:1 1 30ch}
+.for{margin-top:36px;font-size:14px;line-height:1.66;color:var(--fg-3);border-left:1px solid var(--accent-hair);padding-left:16px;max-width:62ch;font-weight:300}
+.for em{color:#C9C9C9;font-style:normal}
+
+/* band */
+.band{position:relative;min-height:clamp(420px,62vw,760px);display:flex;align-items:flex-end;overflow:hidden;margin-top:clamp(40px,6vw,80px)}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.9) 0%,rgba(10,10,10,.42) 45%,rgba(10,10,10,.14) 100%)}
+.band-cap{position:relative;z-index:1;padding-bottom:clamp(36px,5vw,72px);width:100%}
+.band-cap h2{font-size:clamp(26px,4.2vw,56px);max-width:18ch;margin-top:14px}
+.band-cap p{margin-top:14px;max-width:46ch;font-size:14.5px;line-height:1.65;color:#C9C9C9;font-weight:300}
+
+/* episodes */
+.eps{padding:clamp(72px,9vw,130px) 0}
+.eps-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,44px)}
+.eps-head h2{font-size:clamp(30px,4.4vw,60px);margin-top:16px}
+.eps-head a{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--fg-2);transition:color .25s}
+.eps-head a:hover{color:var(--accent)}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+@media (max-width:1000px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.video-grid{grid-template-columns:1fr}}
+.video-card{cursor:pointer;background:var(--bg-lift);border:1px solid var(--hair-2);transition:border-color .3s var(--ease),transform .4s var(--ease)}
+.video-card:hover{border-color:var(--accent-hair);transform:translateY(-2px)}
+.video-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.video-featured{grid-column:span 2;grid-row:span 2}
+@media (max-width:620px){.video-featured{grid-column:span 1;grid-row:span 1}}
+.video-thumb-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg-deep)}
+.video-thumb-wrap img{width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(1.02);transition:filter .5s var(--ease),transform .8s var(--ease)}
+.video-card:hover .video-thumb-wrap img{filter:none;transform:scale(1.02)}
+.play-btn{position:absolute;left:16px;bottom:16px;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,10,.56);display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.video-card:hover .play-btn{border-color:var(--accent);background:rgba(10,10,10,.8)}
+.video-meta{padding:18px 18px 20px}
+.featured-badge{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.video-title{font-size:17px;font-weight:500;letter-spacing:-.012em;line-height:1.3}
+.video-featured .video-title{font-size:clamp(20px,2vw,28px);line-height:1.15}
+.video-date{margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+.loading-state{grid-column:1/-1;padding:48px 0;color:var(--fg-2);font-weight:300;text-align:center}
+.loading-state a{color:var(--accent)}
+.spinner{display:inline-block;width:12px;height:12px;border:1px solid var(--hair);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-right:10px;vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.video-status{text-align:center;margin-top:28px;font-size:14px;color:var(--fg-2);font-weight:300}
+.video-status a{color:var(--accent)}
+.load-more{display:flex;justify-content:center;margin-top:20px}
+
+/* empty state */
+.soon{grid-column:1/-1;border:1px solid var(--hair);background:var(--bg-deep);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(32px,5vw,72px)}
+.soon .mark{width:clamp(130px,14vw,200px)}
+.soon h3{font-size:clamp(26px,3.4vw,44px);margin-top:14px;max-width:16ch}
+.soon p{margin-top:14px;color:var(--fg-2);font-weight:300;max-width:48ch;font-size:15px;line-height:1.7}
+.soon .hero-ctas{margin-top:26px}
+@media (max-width:720px){.soon{grid-template-columns:1fr}}
+
+/* modal */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.9);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal-inner{position:relative;width:min(1100px,100%)}
+.modal-close{position:absolute;top:-44px;right:0;background:transparent;border:1px solid var(--hair);color:#fff;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+.modal-close:hover{border-color:var(--accent-hair);color:var(--accent)}
+.modal-iframe-wrap{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--hair-2)}
+.modal-iframe-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* footer */
+footer{border-top:1px solid var(--hair-2);padding:clamp(48px,6vw,80px) 0 40px;background:var(--bg-deep)}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.foot .mark{width:92px}
+.foot-p{margin-top:18px;font-size:13px;line-height:1.6;color:var(--fg-2);font-weight:300;max-width:36ch}
+.foot-links{display:flex;gap:28px;flex-wrap:wrap}
+.foot-links a{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--fg-2);transition:color .25s}
+.foot-links a:hover{color:var(--accent)}
+.disclosure{margin-top:44px;padding-top:22px;border-top:1px solid var(--hair-2);font-size:11.5px;line-height:1.72;color:var(--fg-3);font-weight:300}
+</style>
+</head>
+<body>
+
+<div class="preview"><b>Preview build</b> · not public · newsletter name and copy are placeholders until Colin approves</div>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="The Business of Data Centers, home">
+      <img class="mark" src="img/bdc-mark.svg" alt="" width="46" height="26">
+      <span class="brand-name">The Business of Data Centers</span>
+    </a>
+    <div class="nav-right">
+      <a href="#episodes">Episodes</a>
+      <a href="#show" class="hide-sm">The Show</a>
+      <a href="https://www.youtube.com/@TheBusinessofDatacenters" target="_blank" rel="noopener" class="hide-sm">YouTube</a>
+      <a href="#newsletter" class="nav-cta">Newsletter</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="lab">A podcast · <span class="lab-a">On YouTube</span></div>
+        <h1>The Business of Data Centers</h1>
+        <p class="hero-tag">Candid conversations about the backbone of artificial intelligence.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#newsletter">Sign up for our newsletter</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@TheBusinessofDatacenters" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+      <img class="mark hero-mark" src="img/bdc-mark.svg" alt="BDC" width="250" height="141">
+    </div>
+  </section>
+
+  <section class="film" aria-label="From the intro film">
+    <div class="wrap">
+      <figure class="frame" style="margin:0">
+        <img src="img/aerial.jpg" alt="Aerial view of a data center campus with the show title" width="1920" height="1080">
+      </figure>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding-top:12px">
+        <span class="lab">From the intro</span><span class="lab">BDC · 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="news" id="newsletter">
+    <div class="wrap news-grid">
+      <div>
+        <div class="lab lab-a">The newsletter</div>
+        <h2>Sign up for our newsletter</h2>
+        <div class="news-name">The BDC Brief <span class="ph">Placeholder name</span></div>
+        <p class="lede">One episode, the decisions behind it, and a short read on where <strong>compute supply and demand</strong> are heading. Every week, straight from the people doing the work.</p>
+        <ul class="points">
+          <li><span>01</span>The takeaways from each new episode, without the hour-long listen</li>
+          <li><span>02</span>What's wanted and what's moving in GPU servers and capacity</li>
+          <li><span>03</span>Why older cards still matter now that most AI work is running models, not training them</li>
+        </ul>
+      </div>
+      <form class="form" id="newsForm" novalidate>
+        <div class="lab">Weekly · free</div>
+        <div class="field" style="margin-top:14px">
+          <label for="nEmail">Work email</label>
+          <input id="nEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <label for="nName">First name (optional)</label>
+          <input id="nName" name="first_name" type="text" autocomplete="given-name">
+        </div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button class="btn btn-solid" type="submit">Subscribe</button>
+        <p class="form-note">One email a week. Unsubscribe anytime.</p>
+        <div class="form-ack" id="newsAck" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="show" id="show">
+    <div class="wrap">
+      <div class="lab">The show</div>
+      <h2>Past the headlines, into how data centers actually get built and financed.</h2>
+      <p class="lede">The Business of Data Centers is a podcast about the deals, decisions, and constraints behind digital infrastructure. <strong>Straight talk from people doing the work, with no hype.</strong></p>
+      <div class="rows">
+        <div class="row"><span class="row-k">01</span><h3>Power and interconnection</h3><p>Securing power, and how long it takes to get it to the site.</p></div>
+        <div class="row"><span class="row-k">02</span><h3>Site selection and entitlements</h3><p>Where projects can go, and what it takes to get approved.</p></div>
+        <div class="row"><span class="row-k">03</span><h3>Capital and project finance</h3><p>How projects get funded, from the first check to the full build.</p></div>
+        <div class="row"><span class="row-k">04</span><h3>AI and hyperscale demand</h3><p>Who needs compute, how much, and how fast.</p></div>
+        <div class="row"><span class="row-k">05</span><h3>Design and construction</h3><p>Turning a plan into a building that runs.</p></div>
+        <div class="row"><span class="row-k">06</span><h3>Operators and investors</h3><p>The people who run the sites and the people who back them.</p></div>
+      </div>
+      <p class="for">Made for <em>data center developers, operators, investors</em>, and the teams buying AI and hyperscale capacity.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Straight talk">
+    <img src="img/aisle.jpg" alt="An engineer walking a server aisle, in black and white" loading="lazy" width="1920" height="1080">
+    <div class="wrap band-cap">
+      <div class="lab lab-a">No hype</div>
+      <h2>Straight talk from the people doing the work.</h2>
+      <p>New episodes post to YouTube first and show up here automatically.</p>
+    </div>
+  </section>
+
+  <section class="eps" id="episodes">
+    <div class="wrap">
+      <div class="eps-head">
+        <div>
+          <div class="lab">Episodes</div>
+          <h2>All Episodes</h2>
+        </div>
+        <a href="https://www.youtube.com/@TheBusinessofDatacenters" target="_blank" rel="noopener">View all on YouTube →</a>
+      </div>
+      <div class="video-grid" id="videoGrid">
+        <div class="loading-state"><span class="spinner"></span>Loading episodes…</div>
+      </div>
+      <div class="video-status" id="videoStatus"></div>
+      <div class="load-more"><button class="btn btn-ghost" id="loadMoreBtn" hidden>Load more episodes</button></div>
+      <div id="videoSentinel" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="mark" src="img/bdc-mark.svg" alt="BDC" width="92" height="52">
+        <p class="foot-p">Candid conversations about the backbone of artificial intelligence.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#episodes">Episodes</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="https://www.youtube.com/@TheBusinessofDatacenters" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="disclosure">© 2026 The Business of Data Centers. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="Episode player">
+  <div class="modal-inner">
+    <button class="modal-close" id="modalClose">Close ✕</button>
+    <div class="modal-iframe-wrap"><iframe id="modalIframe" src="" allowfullscreen allow="autoplay; encrypted-media" title="Episode player"></iframe></div>
+  </div>
+</div>
+
+<script>
+  // ---- Episode feed: same pattern as modernbusiness.life ----
+  // API_KEY is intentionally empty in the preview. Colin/Eddie will supply a
+  // referrer-restricted YouTube Data API key for the BDC domain (open question 7).
+  // With no key the grid shows the intentional "coming soon" panel.
+  const API_KEY = '';
+  const CHANNEL_ID = 'UCHX1nuMxgtCvz3gbfo9qTiQ';
+  const CHANNEL_URL = 'https://www.youtube.com/@TheBusinessofDatacenters';
+  const PAGE_SIZE = 12;
+  const UPLOADS_PLAYLIST = 'UU' + CHANNEL_ID.slice(2);
+  const DEMO = /[?&]demo\b/.test(location.search); // ?demo shows sample cards for design review
+
+  function formatDate(iso){return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+  function getBestThumb(t){if(!t)return'';var x=t.maxres||t.standard||t.high||t.medium||t.default;return x?x.url:''}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  function createCard(video, index){
+    const isFeatured = index === 0;
+    const card = document.createElement('div');
+    card.className = 'video-card' + (isFeatured ? ' video-featured' : '');
+    card.tabIndex = 0; card.setAttribute('role','button');
+    card.setAttribute('aria-label','Play: ' + video.snippet.title);
+    card.innerHTML = `
+      <div class="video-thumb-wrap">
+        <img src="${getBestThumb(video.snippet.thumbnails)}" alt="" loading="${isFeatured?'eager':'lazy'}">
+        <div class="play-btn"><svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M6 3.5L14.5 9L6 14.5V3.5Z" fill="#fff"/></svg></div>
+      </div>
+      <div class="video-meta">
+        ${isFeatured ? '<div class="featured-badge">Latest Episode</div>' : ''}
+        <div class="video-title">${escapeHtml(video.snippet.title)}</div>
+        <div class="video-date">${formatDate(video.snippet.publishedAt)}</div>
+      </div>`;
+    const go = () => video.id.videoId ? openModal(video.id.videoId) : null;
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    return card;
+  }
+
+  function normalize(item){
+    return {
+      id:{videoId:item.snippet.resourceId?item.snippet.resourceId.videoId:item.contentDetails.videoId},
+      snippet:{title:item.snippet.title,thumbnails:item.snippet.thumbnails,
+        publishedAt:(item.contentDetails&&item.contentDetails.videoPublishedAt)||item.snippet.publishedAt}
+    };
+  }
+  function isPlayable(item){
+    var t = item.snippet && item.snippet.title;
+    if (t === 'Private video' || t === 'Deleted video') return false;
+    return !!getBestThumb(item.snippet && item.snippet.thumbnails);
+  }
+
+  const feed = { nextToken:'', loading:false, rendered:0, seen:new Set(), useSearch:false };
+
+  async function fetchPage(token){
+    const tokenParam = token ? `&pageToken=${encodeURIComponent(token)}` : '';
+    if (!feed.useSearch){
+      const url = `https://www.googleapis.com/youtube/v3/playlistItems?key=${API_KEY}` +
+        `&playlistId=${UPLOADS_PLAYLIST}&part=snippet,contentDetails&maxResults=${PAGE_SIZE}${tokenParam}`;
+      const data = await (await fetch(url)).json();
+      if (data.items) return { videos:data.items.filter(isPlayable).map(normalize), next:data.nextPageToken||null };
+      // A brand-new channel with no uploads can return playlistNotFound: treat as empty, not an error.
+      const reason = data.error && data.error.errors && data.error.errors[0] && data.error.errors[0].reason;
+      if (!token && reason === 'playlistNotFound') return { videos:[], next:null };
+      if (token) throw new Error((data.error && data.error.message) || 'playlist page failed');
+      feed.useSearch = true;
+    }
+    const sUrl = `https://www.googleapis.com/youtube/v3/search?key=${API_KEY}` +
+      `&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=${PAGE_SIZE}&type=video${tokenParam}`;
+    const sData = await (await fetch(sUrl)).json();
+    if (!sData.items) throw new Error((sData.error && sData.error.message) || 'search failed');
+    return { videos:sData.items.filter(v => v.id && v.id.videoId), next:sData.nextPageToken||null };
+  }
+
+  function setStatus(html){ document.getElementById('videoStatus').innerHTML = html; }
+
+  function comingSoon(){
+    return `<div class="soon">
+      <img class="mark" src="img/bdc-mark.svg" alt="BDC">
+      <div>
+        <div class="lab lab-a">Coming soon</div>
+        <h3>First episodes are coming soon.</h3>
+        <p>Subscribe on YouTube to catch the first episode when it drops, or sign up for the newsletter to hear about it first.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="${CHANNEL_URL}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+          <a class="btn btn-ghost" href="#newsletter">Get the newsletter</a>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function demoVideos(){
+    const imgs = ['img/aerial.jpg','img/aisle.jpg'];
+    return Array.from({length:7},(_,i)=>({id:{videoId:null},snippet:{
+      title: i===0 ? 'Sample episode title: how a campus gets its power' : 'Sample episode title ' + (i+1),
+      thumbnails:{high:{url:imgs[i%2]}}, publishedAt:new Date(Date.now()-i*7*864e5).toISOString()}}));
+  }
+
+  async function loadMore(){
+    if (feed.loading || feed.nextToken === null) return;
+    const grid = document.getElementById('videoGrid');
+    const btn = document.getElementById('loadMoreBtn');
+    if (DEMO){ grid.innerHTML=''; demoVideos().forEach((v,i)=>grid.appendChild(createCard(v,i))); feed.nextToken=null; setStatus('Design preview: sample cards, not real episodes.'); return; }
+    if (!API_KEY){ grid.innerHTML = comingSoon(); feed.nextToken = null; return; }
+    feed.loading = true;
+    if (feed.rendered > 0) setStatus('<span class="spinner"></span>Loading more episodes…');
+    btn.hidden = true;
+    try {
+      const page = await fetchPage(feed.nextToken);
+      feed.nextToken = page.next;
+      if (feed.rendered === 0) grid.innerHTML = '';
+      page.videos.forEach(video => {
+        const id = video.id.videoId;
+        if (feed.seen.has(id)) return;
+        feed.seen.add(id);
+        grid.appendChild(createCard(video, feed.rendered));
+        feed.rendered++;
+      });
+      if (feed.rendered === 0 && feed.nextToken === null){
+        grid.innerHTML = comingSoon(); setStatus('');
+      } else if (feed.nextToken === null){
+        setStatus(`That's all ${feed.rendered} episodes. <a href="${CHANNEL_URL}" target="_blank" rel="noopener">Subscribe on YouTube →</a>`);
+      } else { setStatus(''); btn.hidden = false; }
+    } catch (err){
+      console.error(err);
+      if (feed.rendered === 0){
+        grid.innerHTML = `<div class="loading-state">Couldn't load episodes right now. <a href="${CHANNEL_URL}" target="_blank" rel="noopener">Watch on YouTube →</a></div>`;
+        setStatus('');
+      } else { setStatus("Couldn't load more episodes."); btn.hidden = false; }
+    } finally { feed.loading = false; }
+    if (feed.nextToken !== null && sentinelVisible()) loadMore();
+  }
+
+  function sentinelVisible(){ return document.getElementById('videoSentinel').getBoundingClientRect().top < window.innerHeight + 600; }
+
+  function initEpisodeFeed(){
+    document.getElementById('loadMoreBtn').addEventListener('click', loadMore);
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(e => { if (e[0].isIntersecting) loadMore(); }, { rootMargin:'600px 0px' })
+        .observe(document.getElementById('videoSentinel'));
+    }
+    loadMore();
+  }
+
+  function openModal(videoId){
+    document.getElementById('modalIframe').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+    document.getElementById('videoModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    document.getElementById('modalIframe').src = '';
+    document.getElementById('videoModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('videoModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ---- Newsletter: no platform chosen yet (open question 9). Nothing is sent anywhere. ----
+  document.getElementById('newsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('nEmail');
+    const ack = document.getElementById('newsAck');
+    ack.hidden = false;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){ ack.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    ack.textContent = 'Preview only: signups are not connected yet, so nothing was saved. This is where the confirmation message will go.';
+  });
+
+  initEpisodeFeed();
+</script>
+</body>
+</html>
